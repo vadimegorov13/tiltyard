@@ -1,0 +1,19 @@
+{
+  "name": "tiltyard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Party games on a big screen, played with phones as motion controllers.",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

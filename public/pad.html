@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230c0a1f%27/%3E%3Crect x=%2711%27 y=%275%27 width=%2710%27 height=%2722%27 rx=%273%27 fill=%27%233ddc97%27 transform=%27rotate(18 16 16)%27/%3E%3C/svg%3E">
+<title>Tiltyard controller</title>
+<link rel="preload" href="/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/pad.css">
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+</head>
+<body data-scene="join">
+
+<form id="join">
+  <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1>Tilt<span>yard</span></h1>
+  <div id="room-row">
+    <label for="room">Code on the screen</label>
+    <input id="room" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  </div>
+  <div>
+    <label for="name">Your name</label>
+    <input id="name" maxlength="16" placeholder="Name" autocomplete="off" enterkeyhint="go">
+  </div>
+  <p id="error" hidden></p>
+  <button>Join</button>
+  <p class="note">Your phone will ask to share its motion. That is how you aim and steer.</p>
+</form>
+
+<div id="play">
+  <header>
+    <img id="face" alt=""><b id="who"></b>
+    <span id="link"></span>
+    <button id="centre" type="button">Centre</button>
+    <button id="menu-btn" type="button" aria-label="More">⋯</button>
+  </header>
+  <div id="menu" hidden>
+    <button id="tune" type="button">Fine-tune aim</button>
+    <button id="leave" type="button">Leave</button>
+  </div>
+  <canvas id="poster" width="640" height="360" hidden></canvas>
+  <section id="words">
+    <div id="title"></div>
+    <div id="text"></div>
+  </section>
+  <div id="touch"><span id="touch-note">Drag here to aim</span></div>
+  <div id="surface" hidden><span>Touch here</span></div>
+  <div id="asks"></div>
+  <div id="buttons"></div>
+
+  <!-- In the HQ: walk about, use things, dress up, learn the controls, vote. -->
+  <div id="hub">
+    <div id="hub-badges"></div>
+    <div id="hub-toast"></div>
+    <section id="hub-move">
+      <p id="hub-room"></p>
+      <p id="hub-hint"></p>
+      <button id="hub-use" type="button"><span>✋</span><b>Nothing here</b></button>
+      <div id="hub-emotes"><button type="button" data-id="wave">👋<small>Wave</small></button><button type="button" data-id="dance">💃<small>Dance</small></button><button type="button" data-id="cheer">🎉<small>Cheer</small></button></div>
+      <div id="hub-stick"><div id="hub-knob-base"><i></i></div><span>Drag anywhere here to walk</span></div>
+    </section>
+    <section id="hub-wardrobe">
+      <div class="wd-head"><b>Your locker</b><small id="wd-count"></small></div>
+      <canvas id="wd-canvas"></canvas>
+      <div id="wd-tabs"></div>
+      <div id="wd-options"></div>
+      <div id="wd-colors"></div>
+      <div class="wd-foot"><button id="wd-random" type="button">🎲 Surprise me</button><button id="wd-done" type="button">✓ Done</button></div>
+    </section>
+    <section id="hub-station">
+      <div class="st-card"><span id="st-icon"></span><div><b id="st-label"></b><em id="st-verb"></em></div></div>
+      <p id="st-how"></p>
+      <div id="st-dots"></div>
+      <div id="st-extra"></div>
+      <p id="st-won" hidden></p>
+      <div id="st-btns"></div>
+      <button id="st-leave" type="button">Leave</button>
+    </section>
+    <section id="hub-vote">
+      <p id="vote-head"></p>
+      <div id="vote-list"></div>
+    </section>
+  </div>
+
+  <!-- The gamepad: a stick, action buttons, and this player's own health and bag. -->
+  <div id="gp">
+    <div id="gp-top">
+      <div id="gp-bars"></div>
+      <div id="gp-gold"><i>●</i><b>0</b></div>
+    </div>
+    <div id="gp-inv">
+      <p id="gp-note" hidden></p>
+      <div id="gp-equip"></div>
+      <div id="gp-bag"></div>
+      <div id="gp-detail" hidden></div>
+      <div id="gp-toast"></div>
+    </div>
+    <div id="gp-spell">
+      <div id="gp-queue"></div>
+      <div id="gp-els"></div>
+      <p id="gp-hint"></p>
+    </div>
+    <div id="gp-stick"><div id="stick"><i></i></div></div>
+    <div id="gp-btns"></div>
+  </div>
+</div>
+
+<div id="cal" hidden><p id="cal-text"></p></div>
+<div id="flash"></div>
+
+<script type="module" src="/js/pad.js"></script>
+</body>
+</html>

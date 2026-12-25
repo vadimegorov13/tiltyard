@@ -1,0 +1,4 @@
+Fredoka and Lilita One are from Google Fonts, under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Fredoka: Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One).
+Lilita One: Copyright 2011 Juan Montoreano.
+Latin subset only.

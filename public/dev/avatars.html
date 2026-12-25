@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tiltyard: characters</title>
+<style>html,body{margin:0;height:100%;background:#2a2340;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+</head><body>
+<script type="module">
+// A row of characters, for looking at the wardrobe: ?n=8&anim=idle&seed=1
+import * as THREE from 'three';
+import { makeAvatar } from '/js/hq/avatar.js';
+import { defaultLook, randomLook } from '/js/hq/looks.js';
+const q = new URLSearchParams(location.search), n = +(q.get('n') || 8), anim = q.get('anim') || 'idle';
+let seed = +(q.get('seed') || 1); const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#e8dcc8');
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 100);
+const rows = Math.ceil(n / 8);
+cam.position.set(0, 2.2 + rows * 0.6, 7 + rows * 2.2); cam.lookAt(0, 0.6 + (rows - 1) * 0.2, -rows + 1);
+scene.add(new THREE.HemisphereLight('#ffffff', '#a08870', 1.6));
+const sun = new THREE.DirectionalLight('#fff', 2.2); sun.position.set(3, 8, 5); sun.castShadow = true; scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ color: '#d8c8b0' })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const avs = [];
+for (let i = 0; i < n; i++) {
+  const look = q.get('look') === 'default' ? defaultLook(i, ['#ff5d5d','#3ddc97','#4da3ff','#ffc145','#c77dff','#ff8fc7','#35e0e0','#ff9547'][i % 8]) : randomLook(rand);
+  const av = makeAvatar(look); av.root.position.set(((i % 8) - 3.5) * 1.1, 0, -Math.floor(i / 8) * 1.6); av.root.rotation.y = q.get('turn') ? +q.get('turn') : 0.25 * Math.sin(i); scene.add(av.root); avs.push(av);
+}
+let last = performance.now();
+function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; for (const av of avs) av.update(dt, { anim, speed: 1 }); r.render(scene, cam); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+window.ready = true;
+</script></body></html>

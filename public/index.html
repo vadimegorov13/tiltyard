@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230c0a1f%27/%3E%3Crect x=%2711%27 y=%275%27 width=%2710%27 height=%2722%27 rx=%273%27 fill=%27%233ddc97%27 transform=%27rotate(18 16 16)%27/%3E%3C/svg%3E">
+<title>Tiltyard</title>
+<link rel="preload" href="/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/screen.css">
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+</head>
+<body data-scene="home">
+
+<canvas id="stage"></canvas>
+<canvas id="overlay"></canvas>
+
+<main id="home">
+  <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1 class="logo big">Tilt<span>yard</span></h1>
+  <p class="lead">Party games on the big screen. Your phone is the controller: point it, tilt it, shake it, flick it.</p>
+  <div class="modes">
+    <button id="huddle">
+      <em>🛋️</em><b>Huddle</b>
+      <span>Everyone is in the same room, looking at this screen.</span>
+    </button>
+    <button id="remote">
+      <em>🌍</em><b>Spread out</b>
+      <span>Everyone has their own computer and sees the game from their own side.</span>
+    </button>
+  </div>
+  <form id="join-form">
+    <label for="join-code">Joining someone's lobby with this screen?</label>
+    <input id="join-code" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button>Join</button>
+  </form>
+</main>
+
+<main id="wait"><p>Connecting…</p></main>
+
+<main id="lobby">
+  <!-- The HQ is drawn in 3D underneath; this is what sits on top of it. -->
+  <div class="join">
+    <img id="qr" alt="Code to scan with a phone">
+    <div class="join-text">
+      <small>Scan to join</small>
+      <b id="code"></b>
+      <span id="url"></span>
+    </div>
+  </div>
+  <div class="logo corner">Tilt<span>yard</span></div>
+
+  <aside class="controls host-only">
+    <label for="pick-mode">Who picks the game</label>
+    <select id="pick-mode">
+      <option value="vote">Everyone votes</option>
+      <option value="vip">The VIP picks (first to join)</option>
+      <option value="screen">This screen picks</option>
+    </select>
+    <div class="small">
+      <button id="force" title="Enter">Open the table now</button>
+      <button id="bot">Add a test player</button>
+      <button id="leave">Close lobby</button>
+    </div>
+  </aside>
+  <aside class="notes">
+    <p id="mode-note"></p>
+    <p id="insecure" hidden>This address is not HTTPS, so phones cannot share their motion and fall back to touch. See the README for <code>make dev</code>.</p>
+  </aside>
+
+  <section class="crowd">
+    <ul id="players"></ul>
+    <p id="nobody">Nobody here yet. Scan the code: you start in the locker room.</p>
+  </section>
+
+  <section id="picker">
+    <h2>Pick a game <small>◀ ▶ and Enter, or click</small></h2>
+    <div id="games"></div>
+  </section>
+</main>
+
+<main id="intro">
+  <div class="row host-only">
+    <button id="start" class="primary">Start now</button>
+    <button id="intro-back">Back to the HQ</button>
+  </div>
+</main>
+
+<aside id="hud">
+  <img id="qr-small" alt="">
+  <b id="code-small"></b>
+  <button id="quit" class="host-only" title="Back to the lobby">✕</button>
+</aside>
+
+<main id="results">
+  <div class="row host-only">
+    <button id="again" class="primary">Play again</button>
+    <button id="back">Back to the HQ</button>
+  </div>
+</main>
+
+<div id="lost" hidden>The host's screen went away. Waiting for it to come back…</div>
+
+<script type="module" src="/js/screen.js"></script>
+</body>
+</html>
